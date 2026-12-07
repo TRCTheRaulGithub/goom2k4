@@ -66,10 +66,10 @@ static void compute_tables(VisualFX *_this, PluginInfo *info)
 
 static void set_motif(ConvData *data, Motif motif)
 {
-  int i,j;
-  for (i=0;i<CONV_MOTIF_W;++i) for (j=0;j<CONV_MOTIF_W;++j)
-    data->conv_motif[i][j] = motif[CONV_MOTIF_W-i-1][CONV_MOTIF_W-j-1];
+  (void)motif;
+  memset(data->conv_motif, 15, sizeof(Motif));
 }
+
 
 static void convolve_init(VisualFX *_this, PluginInfo *info) {
   ConvData *data;
@@ -295,7 +295,7 @@ static void convolve_apply(VisualFX *_this, Pixel *src, Pixel *dest, PluginInfo 
     switch (goom_irand(info->gRandom, 300))
     {
       case 1:
-        set_motif(data, CONV_MOTIF1); data->inverse_motif = 1; break;
+        set_motif(data, CONV_MOTIF1); data->inverse_motif = 0; break;
       case 2:
         set_motif(data, CONV_MOTIF2); data->inverse_motif = 0; break;
     }
@@ -326,10 +326,10 @@ static void convolve_apply(VisualFX *_this, Pixel *src, Pixel *dest, PluginInfo 
 
 VisualFX convolve_create(void) {
   VisualFX vfx = {
-      init: convolve_init,
-      free: convolve_free,
-      apply: convolve_apply,
-      fx_data: 0
+      .init = convolve_init,
+      .free = convolve_free,
+      .apply = convolve_apply,
+      .fx_data = NULL,
   };
   return vfx;
 }

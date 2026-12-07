@@ -21,6 +21,7 @@
 
 
 
+
 static void setOptimizedMethods(PluginInfo *p) {
 
     unsigned int cpuFlavour = cpu_flavour();

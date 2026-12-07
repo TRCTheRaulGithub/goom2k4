@@ -21,6 +21,9 @@
 #include "tentacle3d.h"
 #include "gfontlib.h"
 
+void gfont_load(void);
+void goom_draw_text(Pixel *buf, int resolx, int resoly, int x, int y, const char *str, float chspace, int center);
+
 #include "sound_tester.h"
 #include "goom_plugin_info.h"
 #include "goom_fx.h"
@@ -149,7 +152,7 @@ guint32 *goom_update (PluginInfo *goomInfo, gint16 data[2][512],
     guint32 pointWidth;
     guint32 pointHeight;
     int     i;
-    float   largfactor;	/* elargissement de l'intervalle d'évolution des points */
+    float   largfactor;	/* elargissement de l'intervalle d' volution des points */
     Pixel *tmp;
     
     ZoomFilterData *pzfd;
@@ -213,7 +216,7 @@ guint32 *goom_update (PluginInfo *goomInfo, gint16 data[2][512],
         }
     }
     
-    /* par défaut pas de changement de zoom */
+    /* par d faut pas de changement de zoom */
     pzfd = NULL;
     
     /* 
@@ -530,7 +533,7 @@ guint32 *goom_update (PluginInfo *goomInfo, gint16 data[2][512],
         }
         
         /*
-         * arreter de decrémenter au bout d'un certain temps
+         * arreter de decr menter au bout d'un certain temps
          */
         if ((goomInfo->cycle % 101 == 0) && (goomInfo->update.zoomFilterData.pertedec == 7)) {
             pzfd = &goomInfo->update.zoomFilterData;
@@ -733,7 +736,7 @@ guint32 *goom_update (PluginInfo *goomInfo, gint16 data[2][512],
         goomInfo->p1 = goomInfo->p2;
         goomInfo->p2 = tmp;
         
-        /* affichage et swappage des buffers.. */
+                        /* affichage et swappage des buffers.. */
         goomInfo->cycle++;
         
         goomInfo->convolve_fx.apply(&goomInfo->convolve_fx,return_val,goomInfo->outputBuf,goomInfo);

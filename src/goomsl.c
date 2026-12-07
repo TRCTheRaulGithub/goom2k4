@@ -237,7 +237,7 @@ static const char *validate_v_i(Instruction *_this)
 static const char *validate_v_p(Instruction *_this)
 { /* {{{ */
   HashValue *dest            = goom_hash_get(_this->vnamespace[1], _this->params[1]);
-  _this->data.usrc.value_ptr = strtol(_this->params[0],NULL,0);
+  _this->data.usrc.value_ptr = strtol(_this->params[0], NULL, 0);
 
   if (dest == NULL) {
     return VALIDATE_NO_SUCH_INT;
