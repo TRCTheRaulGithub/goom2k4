@@ -60,13 +60,19 @@ static void init_buffers(PluginInfo *goomInfo, int buffsize)
 **************************/
 PluginInfo *goom_init (guint32 resx, guint32 resy)
 {
-    PluginInfo *goomInfo = (PluginInfo*)malloc(sizeof(PluginInfo));
+    PluginInfo *goomInfo = (PluginInfo*)calloc(1, sizeof(PluginInfo));
     
 #ifdef VERBOSE
     printf ("GOOM: init (%d, %d);\n", resx, resy);
 #endif
     
-    plugin_info_init(goomInfo,4);
+    plugin_info_init(goomInfo, 4);
+
+    /* Prevent frame-1 volume/brightness spike after switching from MilkDrop */
+    goomInfo->sound.allTimesMax = 32768.0f;
+    goomInfo->sound.volume = 0.0f;
+    goomInfo->sound.speedvar = 0.0f;
+    goomInfo->sound.timeSinceLastGoom = 100;
     
     goomInfo->star_fx = flying_star_create();
     goomInfo->star_fx.init(&goomInfo->star_fx, goomInfo);

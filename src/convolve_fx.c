@@ -265,7 +265,15 @@ static void convolve_apply(VisualFX *_this, Pixel *src, Pixel *dest, PluginInfo 
   ConvData *data = (ConvData*)_this->fx_data;
   float ff;
   int iff;
-  
+
+  /* Prevent MilkDrop/Greenshift switchout whiteout on startup frames */
+  if (info->cycle < 25) {
+    FVAL(data->factor_p) = 0.0f;
+    data->visibility = 0.0;
+    memcpy(dest, src, info->screen.size * sizeof(Pixel));
+    return;
+  }  
+
   ff = (FVAL(data->factor_p) * FVAL(data->factor_adj_p) + FVAL(data->light) ) / 100.0f;
   iff = (unsigned int)(ff * 256);
 

@@ -624,7 +624,7 @@ void zoomFilterFastRGB (PluginInfo *goomInfo, Pixel * pix1, Pixel * pix2, ZoomFi
     if (data->interlace_start>=0)
     {
         /* creation de la nouvelle destination */
-        makeZoomBufferStripe(data,resy/16);
+        makeZoomBufferStripe(data, (resy >= 16) ? (resy / 16) : 1);
     }
     
     if (switchIncr != 0) {
